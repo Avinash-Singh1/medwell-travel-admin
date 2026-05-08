@@ -1,0 +1,67 @@
+<div class="admin-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <div class="sidebar-brand">
+      <span class="brand-icon">✈</span>
+      <span class="brand-name" *ngIf="!sidebarCollapsed">MedWell CMS</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Dashboard</span>
+      </a>
+      <a routerLink="/admin/tours" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🗺</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Tours</span>
+      </a>
+      <a routerLink="/admin/activities" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🏃</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Activities</span>
+      </a>
+      <a routerLink="/admin/services" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🛎</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Services</span>
+      </a>
+      <a routerLink="/admin/banners" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🖼</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Hero Slides</span>
+      </a>
+      <a routerLink="/admin/media" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📁</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Media</span>
+      </a>
+      <a routerLink="/admin/enquiries" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📩</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Enquiries</span>
+      </a>
+      <a routerLink="/admin/home-sections" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label" *ngIf="!sidebarCollapsed">Home Sections</span>
+      </a>
+    </nav>
+
+    <button class="collapse-btn" (click)="sidebarCollapsed = !sidebarCollapsed">
+      {{ sidebarCollapsed ? '→' : '←' }}
+    </button>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-wrapper">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">MedWell Admin</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="admin-name">{{ auth.currentAdmin()?.name }}</span>
+        <button class="btn-logout" (click)="auth.logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

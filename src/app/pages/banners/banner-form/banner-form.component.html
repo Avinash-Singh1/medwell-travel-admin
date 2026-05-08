@@ -1,0 +1,47 @@
+<div class="page-header"><h2>{{ editId ? 'Edit Hero Slide' : 'New Hero Slide' }}</h2><a routerLink="/admin/banners" class="btn btn-secondary">← Back</a></div>
+<div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+<div class="alert alert-error" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success" *ngIf="success">{{ success }}</div>
+<form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+  <div class="page-card">
+    <div class="form-row">
+      <div class="form-group"><label>Title *</label><input formControlName="title" placeholder="Main heading on the slide" /></div>
+      <div class="form-group"><label>Page</label>
+        <select formControlName="page"><option value="home">Home</option><option value="destination">Destination</option><option value="about">About</option><option value="contact">Contact</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label>Subtitle</label><input formControlName="subtitle" placeholder="e.g. Discover India's Wonders" /></div>
+    <div class="form-group"><label>Price Text</label><input formControlName="price" placeholder="e.g. ₹20,000 /- onwards" /></div>
+    <h4 class="section-title mt-20">Primary Button (CTA 1)</h4>
+    <div class="form-row">
+      <div class="form-group"><label>Button Text</label><input formControlName="ctaText" placeholder="e.g. Explore Tours" /></div>
+      <div class="form-group"><label>Button Link</label><input formControlName="ctaLink" placeholder="e.g. /destination" /></div>
+    </div>
+    <h4 class="section-title mt-20">Secondary Button (CTA 2)</h4>
+    <div class="form-row">
+      <div class="form-group"><label>Button Text</label><input formControlName="cta2Text" placeholder="e.g. Book Rides" /></div>
+      <div class="form-group"><label>Button Link</label><input formControlName="cta2Link" placeholder="e.g. https://rides.mytruetrip.com" /></div>
+    </div>
+    <div class="form-group" style="display:flex;align-items:center;gap:10px">
+      <input type="checkbox" formControlName="cta2IsExternal" id="cta2ext" style="width:18px;height:18px" />
+      <label for="cta2ext" style="margin:0;font-size:0.9rem;text-transform:none">CTA 2 opens external link (new tab)</label>
+    </div>
+    <div class="form-row" style="margin-top:16px">
+      <div class="form-group"><label>Order (sort)</label><input type="number" formControlName="order" /></div>
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;padding-top:22px">
+        <input type="checkbox" formControlName="isActive" id="active" style="width:18px;height:18px" />
+        <label for="active" style="margin:0;font-size:0.9rem;text-transform:none">Active</label>
+      </div>
+    </div>
+  </div>
+  <div class="page-card">
+    <div class="form-group"><label>Background Image URL *</label><input formControlName="image" placeholder="/uploads/... or assets/img/hero/..." /></div>
+    <div class="form-group"><label>Upload Image</label><input type="file" accept="image/*" (change)="onFile($event)" /></div>
+    <span *ngIf="uploading" style="font-size:0.8rem;color:#6b7280">Uploading…</span>
+    <img *ngIf="form.value.image" [src]="form.value.image | imgUrl" class="image-preview" style="max-height:200px;object-fit:cover;border-radius:6px;margin-top:8px" />
+  </div>
+  <div style="display:flex;gap:12px;justify-content:flex-end">
+    <a routerLink="/admin/banners" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving||form.invalid">{{ saving ? 'Saving…' : (editId ? 'Update' : 'Create') }}</button>
+  </div>
+</form>

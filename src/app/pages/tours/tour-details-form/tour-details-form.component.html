@@ -1,0 +1,201 @@
+<div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+<div class="alert alert-error" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success" *ngIf="success">{{ success }}</div>
+
+<form [formGroup]="form" (ngSubmit)="save()" *ngIf="!loading">
+
+  <!-- ── Breadcrumb ── -->
+  <div class="page-card">
+    <h3 class="section-title">Breadcrumb / Hero Banner</h3>
+    <div class="form-group"><label>Background Image URL</label><input formControlName="breadcrumb_bgSrc" placeholder="assets/img/hero/..." /></div>
+    <div class="form-row">
+      <div class="form-group"><label>Page Title</label><input formControlName="breadcrumb_title" /></div>
+      <div class="form-group"><label>Current Page Label</label><input formControlName="breadcrumb_currentPage" /></div>
+    </div>
+  </div>
+
+  <!-- ── Main Content ── -->
+  <div class="page-card">
+    <h3 class="section-title">Main Content</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Header Image URL</label><input formControlName="mc_imageSrc" /></div>
+      <div class="form-group"><label>Inner/Secondary Image URL</label><input formControlName="mc_innerImageSrc" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Tag Label (e.g. Cultural)</label><input formControlName="mc_tag" /></div>
+      <div class="form-group"><label>Tag Link</label><input formControlName="mc_tagLink" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Rating Display (e.g. 4.8)</label><input formControlName="mc_rating" /></div>
+      <div class="form-group"><label>Section Title (h2)</label><input formControlName="mc_title" /></div>
+    </div>
+
+    <!-- Paragraphs -->
+    <h4 class="section-title mt-20">Description Paragraphs</h4>
+    <div class="tag-list mb-10">
+      <span class="tag" *ngFor="let p of paragraphs.controls; let i=index" style="max-width:100%;white-space:normal;align-items:flex-start">
+        <span style="flex:1">{{ p.value }}</span>
+        <button type="button" (click)="removeStr(paragraphs, i)" style="margin-left:6px">×</button>
+      </span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <textarea [(ngModel)]="newParagraph" [ngModelOptions]="{standalone:true}" rows="2" placeholder="Add paragraph…" style="flex:1;resize:vertical"></textarea>
+      <button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-end" (click)="addParagraph()">Add</button>
+    </div>
+  </div>
+
+  <!-- ── Basic Information ── -->
+  <div class="page-card">
+    <h3 class="section-title">Basic Information Section</h3>
+    <div class="form-group"><label>Section Title</label><input formControlName="bi_title" /></div>
+    <div class="form-group"><label>Intro Paragraph</label><textarea formControlName="bi_paragraph" rows="3"></textarea></div>
+    <div class="form-row">
+      <div>
+        <h4 class="section-title">Left Checklist</h4>
+        <div class="tag-list mb-10">
+          <span class="tag" *ngFor="let item of checklistLeft.controls; let i=index">
+            {{ item.value }} <button type="button" (click)="removeStr(checklistLeft, i)">×</button>
+          </span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input [(ngModel)]="newLeft" [ngModelOptions]="{standalone:true}" placeholder="Add item…" (keyup.enter)="addLeft()" />
+          <button type="button" class="btn btn-secondary btn-sm" (click)="addLeft()">Add</button>
+        </div>
+      </div>
+      <div>
+        <h4 class="section-title">Right Checklist</h4>
+        <div class="tag-list mb-10">
+          <span class="tag" *ngFor="let item of checklistRight.controls; let i=index">
+            {{ item.value }} <button type="button" (click)="removeStr(checklistRight, i)">×</button>
+          </span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input [(ngModel)]="newRight" [ngModelOptions]="{standalone:true}" placeholder="Add item…" (keyup.enter)="addRight()" />
+          <button type="button" class="btn btn-secondary btn-sm" (click)="addRight()">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Blockquote ── -->
+  <div class="page-card">
+    <h3 class="section-title">Blockquote</h3>
+    <div class="form-group"><label>Quote Text</label><textarea formControlName="bq_text" rows="3"></textarea></div>
+    <div class="form-group"><label>Attribution (cite)</label><input formControlName="bq_cite" /></div>
+  </div>
+
+  <!-- ── Additional Paragraphs ── -->
+  <div class="page-card">
+    <h3 class="section-title">Additional Paragraphs (after blockquote)</h3>
+    <div class="tag-list mb-10">
+      <span class="tag" *ngFor="let p of additionalParagraphs.controls; let i=index" style="max-width:100%;white-space:normal;align-items:flex-start">
+        <span style="flex:1">{{ p.value }}</span>
+        <button type="button" (click)="removeStr(additionalParagraphs, i)" style="margin-left:6px">×</button>
+      </span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <textarea [(ngModel)]="newAdditional" [ngModelOptions]="{standalone:true}" rows="2" placeholder="Add paragraph…" style="flex:1;resize:vertical"></textarea>
+      <button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-end" (click)="addAdditional()">Add</button>
+    </div>
+  </div>
+
+  <!-- ── Sustainable Traveler ── -->
+  <div class="page-card">
+    <h3 class="section-title">Sustainable Traveler Section</h3>
+    <div class="form-group"><label>Section Title</label><input formControlName="st_title" /></div>
+    <div class="form-group"><label>Paragraph</label><textarea formControlName="st_paragraph" rows="3"></textarea></div>
+  </div>
+
+  <!-- ── Highlights ── -->
+  <div class="page-card">
+    <h3 class="section-title">Highlights / Why Choose This</h3>
+    <div class="form-group"><label>Section Title</label><input formControlName="hl_title" /></div>
+    <div class="tag-list mb-10">
+      <span class="tag" *ngFor="let item of highlights.controls; let i=index">
+        {{ item.value }} <button type="button" (click)="removeStr(highlights, i)">×</button>
+      </span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input [(ngModel)]="newHighlight" [ngModelOptions]="{standalone:true}" placeholder="Add highlight…" (keyup.enter)="addHighlight()" />
+      <button type="button" class="btn btn-secondary btn-sm" (click)="addHighlight()">Add</button>
+    </div>
+  </div>
+
+  <!-- ── Gallery ── -->
+  <div class="page-card">
+    <h3 class="section-title">Gallery Images</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:14px">
+      <div *ngFor="let img of galleryImages.controls; let i=index" style="position:relative;border:1px solid #e5e7eb;border-radius:6px;overflow:hidden">
+        <img [src]="img.value.src | imgUrl" style="width:100%;height:90px;object-fit:cover" />
+        <div style="padding:4px 6px;font-size:0.7rem;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ img.value.alt || img.value.src }}</div>
+        <button type="button" (click)="removeGallery(i)" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;line-height:20px;text-align:center;padding:0">×</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input [(ngModel)]="newGalleryImg" [ngModelOptions]="{standalone:true}" placeholder="Image URL…" style="flex:2;min-width:160px" />
+      <input [(ngModel)]="newGalleryAlt" [ngModelOptions]="{standalone:true}" placeholder="Alt text…" style="flex:1;min-width:100px" />
+      <button type="button" class="btn btn-secondary btn-sm" (click)="addGalleryImage()">Add</button>
+    </div>
+  </div>
+
+  <!-- ── Itinerary ── -->
+  <div class="page-card">
+    <h3 class="section-title">Itinerary</h3>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Itinerary Section Title</label>
+      <input [(ngModel)]="itinerary_title" [ngModelOptions]="{standalone:true}" placeholder="e.g. Itinerary" />
+    </div>
+
+    <div *ngFor="let day of itineraryDays.controls; let i=index"
+         style="border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:12px;background:#fafafa">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Day {{ i + 1 }}</strong>
+        <button type="button" class="btn btn-danger btn-sm" (click)="removeDay(i)">Remove Day</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Title</label>
+          <input [formControl]="getDayControl(i, 'title')" placeholder="e.g. Arrival & Welcome" />
+        </div>
+        <div class="form-group">
+          <label>Meals</label>
+          <input [formControl]="getDayControl(i, 'meals')" placeholder="e.g. Welcome Dinner" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Summary</label>
+        <textarea [formControl]="getDayControl(i, 'summary')" rows="3" placeholder="Brief summary of the day…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Overnight Stay</label>
+        <input [formControl]="getDayControl(i, 'overnight')" placeholder="e.g. Hotel name, City" />
+      </div>
+      <div>
+        <label style="font-weight:600;margin-bottom:6px;display:block">Activities</label>
+        <div class="tag-list mb-10">
+          <span class="tag" *ngFor="let act of getDayActivities(i).controls; let ai=index">
+            {{ act.value }}
+            <button type="button" (click)="removeActivity(i, ai)">×</button>
+          </span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input [(ngModel)]="newActivityInputs[i]" [ngModelOptions]="{standalone:true}"
+                 placeholder="Add activity…" (keyup.enter)="addActivity(i)" />
+          <button type="button" class="btn btn-secondary btn-sm" (click)="addActivity(i)">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary btn-sm" (click)="addDay()" style="margin-top:4px">
+      + Add Day
+    </button>
+  </div>
+
+  <!-- Save -->
+  <div style="display:flex;justify-content:flex-end;padding:8px 0">
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Saving…' : 'Save Package Details' }}
+    </button>
+  </div>
+
+</form>

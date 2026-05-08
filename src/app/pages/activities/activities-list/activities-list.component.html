@@ -1,0 +1,40 @@
+<div class="page-header">
+  <h2>Activities <span class="badge badge-info" *ngIf="!loading">{{ total }}</span></h2>
+  <a routerLink="/admin/activities/new" class="btn btn-primary">+ New Activity</a>
+</div>
+
+<div class="page-card" style="margin-bottom:16px">
+  <div style="display:flex;gap:10px">
+    <input [(ngModel)]="search" placeholder="Search…" (keyup.enter)="page=1;load()" style="flex:1;padding:8px 12px;border:1px solid #d1d5db;border-radius:7px" />
+    <button class="btn btn-secondary" (click)="page=1;load()">Search</button>
+  </div>
+</div>
+
+<div class="page-card">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="alert alert-error" *ngIf="error">{{ error }}</div>
+
+  <table class="data-table" *ngIf="!loading && activities.length">
+    <thead><tr><th>Image</th><th>Title</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let a of activities">
+        <td><img [src]="a.imageSrc | imgUrl" alt="" style="width:52px;height:40px;object-fit:cover;border-radius:4px" /></td>
+        <td>{{ a.title }}</td>
+        <td>{{ a.currency || '₹' }}{{ a.price }}</td>
+        <td>{{ a.duration }}</td>
+        <td><span class="badge" [class.badge-success]="a.status==='published'" [class.badge-warning]="a.status==='draft'">{{ a.status }}</span></td>
+        <td style="display:flex;gap:6px">
+          <a [routerLink]="['/admin/activities', a._id, 'edit']" class="btn btn-sm btn-secondary">Edit</a>
+          <button class="btn btn-sm btn-danger" (click)="delete(a._id, a.title)">Del</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && !activities.length" style="text-align:center;color:#6b7280;padding:40px 0">No activities found.</p>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="page=page-1;load()" [disabled]="page===1">‹ Prev</button>
+    <span>Page {{ page }} / {{ totalPages }}</span>
+    <button (click)="page=page+1;load()" [disabled]="page===totalPages">Next ›</button>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="page-header">
+  <h2>Home Sections</h2>
+</div>
+
+<!-- Tabs -->
+<div style="display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid #e5e7eb">
+  <button
+    *ngFor="let tab of tabs"
+    (click)="activeTab = tab.id"
+    [style.border-bottom]="activeTab === tab.id ? '3px solid #2563eb' : '3px solid transparent'"
+    [style.color]="activeTab === tab.id ? '#2563eb' : '#6b7280'"
+    style="background:none;border:none;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">
+    {{ tab.label }}
+  </button>
+</div>
+
+<!-- ─── Tour Categories Tab ─── -->
+<ng-container *ngIf="activeTab === 'categories'">
+  <div class="page-header" style="margin-bottom:12px">
+    <span></span>
+    <a routerLink="/admin/home-sections/categories/new" class="btn btn-primary">+ Add Category</a>
+  </div>
+  <div class="page-card">
+    <div class="loading-center" *ngIf="catLoading"><div class="spinner"></div></div>
+    <div class="alert alert-error" *ngIf="catError">{{ catError }}</div>
+    <table class="data-table" *ngIf="!catLoading && categories.length">
+      <thead><tr><th>Image</th><th>Title</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let cat of categories">
+          <td><img [src]="cat.image | imgUrl" style="width:52px;height:40px;object-fit:cover;border-radius:4px" alt="" /></td>
+          <td>{{ cat.title }}</td>
+          <td>{{ cat.order }}</td>
+          <td><span class="badge" [class.badge-success]="cat.status==='published'" [class.badge-warning]="cat.status==='draft'">{{ cat.status }}</span></td>
+          <td style="display:flex;gap:6px">
+            <a [routerLink]="['/admin/home-sections/categories', cat._id, 'edit']" class="btn btn-sm btn-secondary">Edit</a>
+            <button class="btn btn-sm btn-danger" (click)="deleteCategory(cat._id, cat.title)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="!catLoading && !categories.length" style="text-align:center;color:#6b7280;padding:40px 0">No categories yet. Add one!</p>
+  </div>
+</ng-container>
+
+<!-- ─── Popular Destinations Tab ─── -->
+<ng-container *ngIf="activeTab === 'destinations'">
+  <div class="page-header" style="margin-bottom:12px">
+    <span></span>
+    <a routerLink="/admin/home-sections/destinations/new" class="btn btn-primary">+ Add Destination</a>
+  </div>
+  <div class="page-card">
+    <div class="loading-center" *ngIf="destLoading"><div class="spinner"></div></div>
+    <div class="alert alert-error" *ngIf="destError">{{ destError }}</div>
+    <table class="data-table" *ngIf="!destLoading && destinations.length">
+      <thead><tr><th>Image</th><th>Title</th><th>Listing Count</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let dest of destinations">
+          <td><img [src]="dest.image | imgUrl" style="width:52px;height:40px;object-fit:cover;border-radius:4px" alt="" /></td>
+          <td>{{ dest.title }}</td>
+          <td>{{ dest.listing }}</td>
+          <td>{{ dest.order }}</td>
+          <td><span class="badge" [class.badge-success]="dest.status==='published'" [class.badge-warning]="dest.status==='draft'">{{ dest.status }}</span></td>
+          <td style="display:flex;gap:6px">
+            <a [routerLink]="['/admin/home-sections/destinations', dest._id, 'edit']" class="btn btn-sm btn-secondary">Edit</a>
+            <button class="btn btn-sm btn-danger" (click)="deleteDestination(dest._id, dest.title)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="!destLoading && !destinations.length" style="text-align:center;color:#6b7280;padding:40px 0">No destinations yet. Add one!</p>
+  </div>
+</ng-container>
+
+<!-- ─── State-wise Cities Tab ─── -->
+<ng-container *ngIf="activeTab === 'cities'">
+  <div class="page-header" style="margin-bottom:12px">
+    <span></span>
+    <a routerLink="/admin/home-sections/cities/new" class="btn btn-primary">+ Add City</a>
+  </div>
+  <div class="page-card">
+    <div class="loading-center" *ngIf="cityLoading"><div class="spinner"></div></div>
+    <div class="alert alert-error" *ngIf="cityError">{{ cityError }}</div>
+    <table class="data-table" *ngIf="!cityLoading && cities.length">
+      <thead><tr><th>Image</th><th>City</th><th>State</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let city of cities">
+          <td><img [src]="city.image | imgUrl" style="width:52px;height:40px;object-fit:cover;border-radius:4px" alt="" /></td>
+          <td>{{ city.title }}</td>
+          <td>{{ city.state }}</td>
+          <td>{{ city.order }}</td>
+          <td><span class="badge" [class.badge-success]="city.status==='published'" [class.badge-warning]="city.status==='draft'">{{ city.status }}</span></td>
+          <td style="display:flex;gap:6px">
+            <a [routerLink]="['/admin/home-sections/cities', city._id, 'edit']" class="btn btn-sm btn-secondary">Edit</a>
+            <button class="btn btn-sm btn-danger" (click)="deleteCity(city._id, city.title)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="!cityLoading && !cities.length" style="text-align:center;color:#6b7280;padding:40px 0">No cities yet. Add one!</p>
+  </div>
+</ng-container>

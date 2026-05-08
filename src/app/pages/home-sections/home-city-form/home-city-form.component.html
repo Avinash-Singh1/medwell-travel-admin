@@ -1,0 +1,31 @@
+<div class="page-header">
+  <h2>{{ editId ? 'Edit City' : 'New State-wise City' }}</h2>
+  <a routerLink="/admin/home-sections" class="btn btn-secondary">← Back</a>
+</div>
+<div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+<div class="alert alert-error" *ngIf="error">{{ error }}</div>
+<div class="alert alert-success" *ngIf="success">{{ success }}</div>
+<form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+  <div class="page-card">
+    <div class="form-row">
+      <div class="form-group"><label>City Name *</label><input formControlName="title" placeholder="e.g. Shimla, Jaipur" /></div>
+      <div class="form-group"><label>State *</label><input formControlName="state" placeholder="e.g. Himachal Pradesh" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Status</label>
+        <select formControlName="status"><option value="published">Published</option><option value="draft">Draft</option></select>
+      </div>
+      <div class="form-group"><label>Order</label><input type="number" formControlName="order" /></div>
+    </div>
+  </div>
+  <div class="page-card">
+    <div class="form-group"><label>Image URL *</label><input formControlName="image" placeholder="https://... or /assets/img/cities/..." /></div>
+    <div class="form-group"><label>Upload Image</label><input type="file" accept="image/*" (change)="onFile($event)" /></div>
+    <span *ngIf="uploading" style="font-size:0.8rem;color:#6b7280">Uploading…</span>
+    <img *ngIf="form.value.image" [src]="form.value.image | imgUrl" class="image-preview" alt="preview" />
+  </div>
+  <div style="display:flex;gap:12px;justify-content:flex-end">
+    <a routerLink="/admin/home-sections" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving || form.invalid">{{ saving ? 'Saving…' : (editId ? 'Update' : 'Create') }}</button>
+  </div>
+</form>

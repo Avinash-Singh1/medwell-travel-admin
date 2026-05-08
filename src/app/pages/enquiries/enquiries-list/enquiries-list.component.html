@@ -1,0 +1,133 @@
+<div class="page-header">
+  <h2>Enquiries</h2>
+</div>
+
+<!-- Tabs -->
+<div class="tab-bar" style="display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid #e5e7eb">
+  <button
+    class="tab-btn"
+    [style.border-bottom]="activeTab === 'tour' ? '3px solid #2563eb' : '3px solid transparent'"
+    [style.color]="activeTab === 'tour' ? '#2563eb' : '#6b7280'"
+    style="background:none;border:none;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer"
+    (click)="switchTab('tour')">
+    Tour Enquiries
+    <span class="badge badge-info" style="margin-left:6px" *ngIf="!tourLoading">{{ tourTotal }}</span>
+  </button>
+  <button
+    class="tab-btn"
+    [style.border-bottom]="activeTab === 'contact' ? '3px solid #2563eb' : '3px solid transparent'"
+    [style.color]="activeTab === 'contact' ? '#2563eb' : '#6b7280'"
+    style="background:none;border:none;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer"
+    (click)="switchTab('contact')">
+    Contact Enquiries
+    <span class="badge badge-info" style="margin-left:6px" *ngIf="!contactLoading">{{ contactTotal }}</span>
+  </button>
+</div>
+
+<!-- ─── Tour Enquiries Tab ─── -->
+<div *ngIf="activeTab === 'tour'">
+  <div class="page-card" style="margin-bottom:16px">
+    <div class="form-row" style="grid-template-columns:1fr auto">
+      <input class="form-control" [(ngModel)]="tourSearch" placeholder="Search by name, email, destination, phone…" (keyup.enter)="onTourSearch()" />
+      <button class="btn btn-secondary" (click)="onTourSearch()">Search</button>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <div class="loading-center" *ngIf="tourLoading"><div class="spinner"></div></div>
+    <div class="alert alert-error" *ngIf="tourError">{{ tourError }}</div>
+
+    <table class="data-table" *ngIf="!tourLoading && tourEnquiries.length">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Destination</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let enq of tourEnquiries; let i = index">
+          <td>{{ (tourPage - 1) * 20 + i + 1 }}</td>
+          <td>{{ enq.name }}</td>
+          <td><a [href]="'mailto:' + enq.email" style="color:#2563eb">{{ enq.email }}</a></td>
+          <td><a [href]="'tel:' + enq.phone" style="color:#2563eb">{{ enq.phone }}</a></td>
+          <td>{{ enq.destination }}</td>
+          <td>{{ enq.createdAt | date:'dd MMM yyyy, h:mm a' }}</td>
+          <td>
+            <button class="btn btn-sm btn-danger" (click)="deleteTour(enq._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!tourLoading && !tourEnquiries.length" style="text-align:center;color:#6b7280;padding:40px 0">No tour enquiries found.</p>
+
+    <div class="pagination" *ngIf="tourTotalPages > 1">
+      <button (click)="tourPage=tourPage-1;loadTour()" [disabled]="tourPage===1">‹ Prev</button>
+      <span>Page {{ tourPage }} / {{ tourTotalPages }}</span>
+      <button (click)="tourPage=tourPage+1;loadTour()" [disabled]="tourPage===tourTotalPages">Next ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Contact Enquiries Tab ─── -->
+<div *ngIf="activeTab === 'contact'">
+  <div class="page-card" style="margin-bottom:16px">
+    <div class="form-row" style="grid-template-columns:1fr auto">
+      <input class="form-control" [(ngModel)]="contactSearch" placeholder="Search by name, email, subject…" (keyup.enter)="onContactSearch()" />
+      <button class="btn btn-secondary" (click)="onContactSearch()">Search</button>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <div class="loading-center" *ngIf="contactLoading"><div class="spinner"></div></div>
+    <div class="alert alert-error" *ngIf="contactError">{{ contactError }}</div>
+
+    <table class="data-table" *ngIf="!contactLoading && contactEnquiries.length">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let enq of contactEnquiries; let i = index">
+          <td>{{ (contactPage - 1) * 20 + i + 1 }}</td>
+          <td>{{ enq.name }}</td>
+          <td><a [href]="'mailto:' + enq.email" style="color:#2563eb">{{ enq.email }}</a></td>
+          <td>{{ enq.subject }}</td>
+          <td>
+            <button class="btn btn-sm btn-secondary" (click)="toggleMessage(enq._id)">
+              {{ expandedMessage === enq._id ? 'Hide' : 'View' }}
+            </button>
+            <div *ngIf="expandedMessage === enq._id"
+              style="margin-top:8px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:10px;font-size:13px;max-width:360px;white-space:pre-wrap;word-break:break-word">
+              {{ enq.message }}
+            </div>
+          </td>
+          <td>{{ enq.createdAt | date:'dd MMM yyyy, h:mm a' }}</td>
+          <td>
+            <button class="btn btn-sm btn-danger" (click)="deleteContact(enq._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!contactLoading && !contactEnquiries.length" style="text-align:center;color:#6b7280;padding:40px 0">No contact enquiries found.</p>
+
+    <div class="pagination" *ngIf="contactTotalPages > 1">
+      <button (click)="contactPage=contactPage-1;loadContact()" [disabled]="contactPage===1">‹ Prev</button>
+      <span>Page {{ contactPage }} / {{ contactTotalPages }}</span>
+      <button (click)="contactPage=contactPage+1;loadContact()" [disabled]="contactPage===contactTotalPages">Next ›</button>
+    </div>
+  </div>
+</div>

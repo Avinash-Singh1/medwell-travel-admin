@@ -1,0 +1,524 @@
+// ── Page Header ──────────────────────────────────────────
+.tf-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+.tf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+
+  &:hover { background: #f3f4f6; border-color: #d1d5db; }
+}
+
+.tf-breadcrumb {
+  margin: 0 0 2px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.tf-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.tf-tour-id {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+// ── Tabs ─────────────────────────────────────────────────
+.tf-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 20px;
+  margin-top: 16px;
+}
+
+.tf-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+  transition: color 0.15s, border-color 0.15s;
+
+  &:hover { color: #2563eb; }
+
+  &.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+  }
+}
+
+// ── Layout ───────────────────────────────────────────────
+.tf-form { /* just a namespace class */ }
+
+.tf-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.tf-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ── Cards ────────────────────────────────────────────────
+.tf-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  overflow: hidden;
+
+  &--sticky {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.tf-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+
+  // Color variants (left border accent)
+  &--blue   { border-left: 3px solid #2563eb; color: #1e40af; background: #eff6ff; }
+  &--purple { border-left: 3px solid #7c3aed; color: #5b21b6; background: #f5f3ff; }
+  &--teal   { border-left: 3px solid #0d9488; color: #0f766e; background: #f0fdfa; }
+  &--orange { border-left: 3px solid #ea580c; color: #c2410c; background: #fff7ed; }
+  &--green  { border-left: 3px solid #16a34a; color: #15803d; background: #f0fdf4; }
+  &--indigo { border-left: 3px solid #4f46e5; color: #4338ca; background: #eef2ff; }
+  &--pink   { border-left: 3px solid #db2777; color: #be185d; background: #fdf2f8; }
+  &--gray   { border-left: 3px solid #4b5563; color: #374151; background: #f9fafb; }
+}
+
+.tf-card__body {
+  padding: 20px 18px;
+}
+
+// ── Form controls ─────────────────────────────────────────
+.tf-field {
+  margin-bottom: 16px;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+.tf-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+
+  &--green { color: #15803d; }
+  &--red   { color: #b91c1c; }
+}
+
+.tf-required { color: #dc2626; }
+
+.tf-hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.tf-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #fff;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+
+  &::placeholder { color: #9ca3af; }
+}
+
+textarea.tf-input { resize: vertical; min-height: 76px; }
+
+.tf-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.tf-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tf-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+// Prefix input (₹, ★)
+.tf-input-prefix {
+  display: flex;
+  align-items: stretch;
+
+  span {
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 0.9rem;
+    color: #6b7280;
+    font-weight: 600;
+  }
+
+  .tf-input {
+    border-radius: 0 8px 8px 0;
+    flex: 1;
+  }
+}
+
+// ── Image section ─────────────────────────────────────────
+.tf-image-layout {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 16px;
+  align-items: start;
+}
+
+.tf-image-fields { display: flex; flex-direction: column; gap: 12px; }
+
+.tf-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: #f3f4f6;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: #374151;
+  font-weight: 500;
+  transition: background 0.15s, border-color 0.15s;
+  width: fit-content;
+
+  &:hover { background: #e5e7eb; border-color: #9ca3af; }
+}
+
+.tf-image-preview-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  aspect-ratio: 4/3;
+  background: #f9fafb;
+}
+
+.tf-image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tf-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+
+// ── Quill editor ──────────────────────────────────────────
+.tf-quill-wrap {
+  ::ng-deep {
+    .ql-toolbar {
+      border-radius: 8px 8px 0 0;
+      border-color: #d1d5db;
+      background: #f9fafb;
+    }
+    .ql-container {
+      border-radius: 0 0 8px 8px;
+      border-color: #d1d5db;
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-height: 160px;
+    }
+    .ql-editor { min-height: 140px; }
+  }
+}
+
+.tf-quill-sm {
+  ::ng-deep .ql-container,
+  ::ng-deep .ql-editor { min-height: 90px; }
+}
+
+// ── Itinerary days ────────────────────────────────────────
+.tf-add-day-btn {
+  margin-left: auto;
+  padding: 5px 14px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: inherit;
+  transition: background 0.15s;
+
+  &:hover { background: rgba(255,255,255,0.9); }
+}
+
+.tf-day {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #fafafa;
+
+  &:last-child { margin-bottom: 0; }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  &__badge {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    border-radius: 6px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  &__remove {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+
+    &:hover { background: #fecaca; }
+  }
+
+  .tf-quill-wrap { padding: 10px 12px; }
+}
+
+.tf-empty-state {
+  text-align: center;
+  padding: 30px 20px;
+  color: #9ca3af;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  p { margin: 0; font-size: 0.875rem; }
+}
+
+// ── Tag inputs ────────────────────────────────────────────
+.tf-tag-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  margin-bottom: 8px;
+
+  &--green { background: #f0fdf4; border-color: #bbf7d0; }
+  &--red   { background: #fff5f5; border-color: #fecaca; }
+}
+
+.tf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &--green  { background: #dcfce7; color: #166534; }
+  &--red    { background: #fee2e2; color: #b91c1c; }
+  &--indigo { background: #e0e7ff; color: #4338ca; }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.7;
+    &:hover { opacity: 1; }
+  }
+}
+
+.tf-tag-input {
+  display: flex;
+  gap: 8px;
+}
+
+// ── Toggle ────────────────────────────────────────────────
+.tf-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 0;
+  margin-bottom: 14px;
+  font-size: 0.875rem;
+  color: #374151;
+  font-weight: 500;
+  user-select: none;
+
+  input[type="checkbox"] { display: none; }
+
+  &__track {
+    width: 40px;
+    height: 22px;
+    background: #d1d5db;
+    border-radius: 11px;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+
+  input:checked ~ .tf-toggle__track { background: #2563eb; }
+  input:checked ~ .tf-toggle__track .tf-toggle__thumb { transform: translateX(18px); }
+}
+
+// ── Actions ───────────────────────────────────────────────
+.tf-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+.itinerary-day {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+
+.day-badge {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+input.form-control, select.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  outline: none;
+  &:focus { border-color: #2563eb; }
+}

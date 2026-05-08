@@ -1,0 +1,128 @@
+<div class="page-header">
+  <h2>Hero Slides</h2>
+  <a routerLink="/admin/banners/new" class="btn btn-primary">+ New Hero Slide</a>
+</div>
+
+<!-- Toolbar -->
+<div class="page-card" style="margin-bottom:16px">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <select [(ngModel)]="pageFilter" (change)="load()" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:7px">
+      <option value="home">Home Page</option>
+      <option value="destination">Destination</option>
+      <option value="about">About</option>
+      <option value="contact">Contact</option>
+      <option value="">All pages</option>
+    </select>
+    <button *ngIf="orderChanged" class="btn btn-primary" [disabled]="saving" (click)="saveOrder()" style="display:flex;align-items:center;gap:6px">
+      {{ saving ? 'Saving…' : '💾 Save Order' }}
+    </button>
+    <span *ngIf="success" style="color:#16a34a;font-size:0.875rem;font-weight:600">{{ success }}</span>
+    <span *ngIf="error" style="color:#dc2626;font-size:0.875rem">{{ error }}</span>
+  </div>
+</div>
+
+<div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+<!-- ── DEFAULT SLIDE PREVIEW (when no DB entries exist for home) ── -->
+<div *ngIf="showDefaultPreview">
+  <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:10px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:flex-start;gap:14px">
+    <span style="font-size:1.5rem">⚠️</span>
+    <div style="flex:1">
+      <strong style="display:block;margin-bottom:4px">Home page is using default (hardcoded) slides</strong>
+      <p style="margin:0 0 12px;font-size:0.875rem;color:#6b7280">
+        No slides have been saved to the database yet. The home page is currently showing the 5 default slides below.
+        To make them editable, click <strong>Import to Database</strong> — they will appear as regular slides you can edit, reorder, or delete.
+      </p>
+      <button class="btn btn-primary" [disabled]="seeding" (click)="importDefaults()">
+        {{ seeding ? 'Importing…' : '⬆ Import Default Slides to Database' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Read-only preview of default slides -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div *ngFor="let s of defaultSlides; let i = index"
+         style="border:2px dashed #d1d5db;border-radius:10px;overflow:hidden;background:#fff;opacity:0.9">
+
+      <!-- Label -->
+      <div style="background:#f3f4f6;padding:6px 16px;font-size:0.75rem;color:#6b7280;font-weight:600;letter-spacing:0.5px;border-bottom:1px solid #e5e7eb">
+        DEFAULT SLIDE {{ i + 1 }} — READ ONLY (not in database yet)
+      </div>
+
+      <!-- Image preview -->
+      <div style="position:relative;height:200px;background:#111;overflow:hidden">
+        <img [src]="s.image" alt="{{ s.title }}"
+             style="width:100%;height:100%;object-fit:cover;opacity:0.75" />
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:24px 32px;background:linear-gradient(to right,rgba(0,0,0,0.55) 0%,transparent 70%)">
+          <span style="color:#a5f3fc;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">{{ s.subtitle }}</span>
+          <h3 style="color:#fff;font-size:1.4rem;font-weight:700;margin:0 0 4px 0;line-height:1.3">{{ s.title }}</h3>
+          <span style="color:#fde68a;font-size:0.9rem;font-weight:600;margin-bottom:10px">{{ s.price }}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="background:#0ea5e9;color:#fff;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600">{{ s.ctaText }}</span>
+            <span style="background:rgba(255,255,255,0.2);color:#fff;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;border:1px solid rgba(255,255,255,0.4)">{{ s.cta2Text }} ↗</span>
+          </div>
+        </div>
+        <div style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.6);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700">{{ i + 1 }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DATABASE SLIDES (editable) ── -->
+<div *ngIf="!loading && banners.length" style="display:flex;flex-direction:column;gap:16px">
+  <div *ngFor="let b of banners; let i = index"
+       style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.06)">
+
+    <!-- Hero image preview -->
+    <div style="position:relative;height:200px;background:#111;overflow:hidden">
+      <img [src]="b.image | imgUrl" alt="{{ b.title }}"
+           style="width:100%;height:100%;object-fit:cover;opacity:0.75" />
+
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:24px 32px;background:linear-gradient(to right,rgba(0,0,0,0.55) 0%,transparent 70%)">
+        <span style="color:#a5f3fc;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">{{ b.subtitle }}</span>
+        <h3 style="color:#fff;font-size:1.4rem;font-weight:700;margin:0 0 4px 0;line-height:1.3">{{ b.title }}</h3>
+        <span *ngIf="b.price" style="color:#fde68a;font-size:0.9rem;font-weight:600;margin-bottom:10px">{{ b.price }}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span *ngIf="b.ctaText" style="background:#0ea5e9;color:#fff;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600">{{ b.ctaText }}</span>
+          <span *ngIf="b.cta2Text" style="background:rgba(255,255,255,0.2);color:#fff;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;border:1px solid rgba(255,255,255,0.4)">{{ b.cta2Text }}<span *ngIf="b.cta2IsExternal"> ↗</span></span>
+        </div>
+      </div>
+
+      <div style="position:absolute;top:10px;right:10px">
+        <span [style.background]="b.isActive ? '#16a34a' : '#6b7280'"
+              style="color:#fff;padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:700">
+          {{ b.isActive ? 'ACTIVE' : 'INACTIVE' }}
+        </span>
+      </div>
+      <div style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.6);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700">
+        {{ i + 1 }}
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#f9fafb;border-top:1px solid #e5e7eb;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" (click)="moveUp(i)" [disabled]="i === 0"
+                style="width:30px;height:30px;border:1px solid #d1d5db;border-radius:5px;background:#fff;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center"
+                title="Move up">▲</button>
+        <button type="button" (click)="moveDown(i)" [disabled]="i === banners.length - 1"
+                style="width:30px;height:30px;border:1px solid #d1d5db;border-radius:5px;background:#fff;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center"
+                title="Move down">▼</button>
+        <span style="font-size:0.78rem;color:#6b7280;margin-left:4px">{{ b.page }}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" [class.btn-success]="b.isActive" [class.btn-secondary]="!b.isActive"
+                (click)="toggle(b._id)" title="Toggle active">
+          {{ b.isActive ? '✓ Active' : '✗ Inactive' }}
+        </button>
+        <a [routerLink]="['/admin/banners', b._id, 'edit']" class="btn btn-sm btn-secondary">✎ Edit</a>
+        <button class="btn btn-sm btn-danger" (click)="delete(b._id, b.title)">🗑 Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p *ngIf="!loading && !banners.length && !showDefaultPreview" style="text-align:center;color:#6b7280;padding:60px 0;background:#fff;border-radius:10px;border:1px dashed #d1d5db">
+  No slides found for this page. <a routerLink="/admin/banners/new">Add a slide →</a>
+</p>
+

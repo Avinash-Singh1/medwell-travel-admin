@@ -1,0 +1,37 @@
+<div class="page-header"><h2>Dashboard</h2></div>
+
+<div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+<div class="alert alert-error" *ngIf="error">{{ error }}</div>
+
+<div class="stats-grid" *ngIf="stats">
+  <div class="stat-card">
+    <span class="stat-icon">🗺</span>
+    <span class="stat-label">Total Tours</span>
+    <span class="stat-value">{{ stats.totalTours }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">✅</span>
+    <span class="stat-label">Published Tours</span>
+    <span class="stat-value">{{ stats.publishedTours }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">📝</span>
+    <span class="stat-label">Draft Tours</span>
+    <span class="stat-value">{{ stats.draftTours }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">🏃</span>
+    <span class="stat-label">Activities</span>
+    <span class="stat-value">{{ stats.totalActivities }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">📩</span>
+    <span class="stat-label">Enquiries</span>
+    <span class="stat-value">{{ stats.totalEnquiries }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">🛎</span>
+    <span class="stat-label">Services</span>
+    <span class="stat-value">{{ stats.totalServices }}</span>
+  </div>
+</div>

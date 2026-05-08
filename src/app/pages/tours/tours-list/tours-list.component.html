@@ -1,0 +1,73 @@
+<div class="page-header">
+  <h2>Tours <span class="badge badge-info" *ngIf="!loading">{{ total }}</span></h2>
+  <a routerLink="/admin/tours/new" class="btn btn-primary">+ New Tour</a>
+</div>
+
+<!-- Filters -->
+<div class="page-card" style="margin-bottom:16px">
+  <div class="form-row" style="grid-template-columns: 1fr 180px auto">
+    <input class="form-control" [(ngModel)]="search" placeholder="Search by title…" (keyup.enter)="onSearch()" />
+    <select class="form-control" [(ngModel)]="statusFilter" (change)="onSearch()">
+      <option value="">All statuses</option>
+      <option value="published">Published</option>
+      <option value="draft">Draft</option>
+    </select>
+    <button class="btn btn-secondary" (click)="onSearch()">Search</button>
+  </div>
+</div>
+
+<div class="page-card">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="alert alert-error" *ngIf="error">{{ error }}</div>
+
+  <table class="data-table" *ngIf="!loading && tours.length">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Title</th>
+        <th>State</th>
+        <th>Price</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Featured</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tour of tours">
+        <td><img [src]="tour.image | imgUrl" alt="" style="width:52px;height:40px;object-fit:cover;border-radius:4px;" /></td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ tour.title }}</td>
+        <td>{{ tour.state }}</td>
+        <td>₹{{ tour.price | number }}</td>
+        <td>{{ tour.duration }}</td>
+        <td>
+          <span class="badge" [class.badge-success]="tour.status==='published'" [class.badge-warning]="tour.status==='draft'">
+            {{ tour.status }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm" [class.btn-success]="tour.isFeatured" [class.btn-secondary]="!tour.isFeatured"
+            (click)="toggleFeatured(tour._id)" title="Toggle featured">
+            {{ tour.isFeatured ? '★' : '☆' }}
+          </button>
+        </td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <a [routerLink]="['/admin/tours', tour._id, 'edit']" class="btn btn-sm btn-secondary">Edit</a>
+          <button class="btn btn-sm btn-danger" (click)="delete(tour._id, tour.title)">Del</button>
+          <button class="btn btn-sm" [class.btn-secondary]="tour.status==='published'" [class.btn-success]="tour.status==='draft'"
+            (click)="setStatus(tour._id, tour.status==='published' ? 'draft' : 'published')">
+            {{ tour.status === 'published' ? 'Unpublish' : 'Publish' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !tours.length" style="text-align:center;color:#6b7280;padding:40px 0">No tours found.</p>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="page=page-1;load()" [disabled]="page===1">‹ Prev</button>
+    <span>Page {{ page }} / {{ totalPages }}</span>
+    <button (click)="page=page+1;load()" [disabled]="page===totalPages">Next ›</button>
+  </div>
+</div>

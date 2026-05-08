@@ -1,0 +1,32 @@
+<div class="page-header">
+  <h2>Media Library <span class="badge badge-info" *ngIf="!loading">{{ total }} files</span></h2>
+  <label class="btn btn-primary" style="cursor:pointer">
+    {{ uploading ? 'Uploading…' : '+ Upload Images' }}
+    <input type="file" accept="image/*" multiple (change)="onFiles($event)" style="display:none" [disabled]="uploading" />
+  </label>
+</div>
+
+<div class="alert alert-error" *ngIf="error">{{ error }}</div>
+<div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+<div class="page-card" *ngIf="!loading">
+  <div class="media-grid" *ngIf="media.length; else empty">
+    <div class="media-item" *ngFor="let m of media">
+      <img [src]="m.fullUrl | imgUrl" [alt]="m.altText || m.originalName" loading="lazy" />
+      <div class="media-actions">
+        <button class="btn btn-sm btn-secondary" (click)="copyUrl(m.fullUrl)" title="Copy URL">📋</button>
+        <button class="btn btn-sm btn-danger" (click)="delete(m._id, m.originalName)" title="Delete">🗑</button>
+      </div>
+      <div style="padding:6px 8px;font-size:0.7rem;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff">
+        {{ m.originalName }} · {{ formatSize(m.size) }}
+      </div>
+    </div>
+  </div>
+  <ng-template #empty><p style="text-align:center;color:#6b7280;padding:40px 0">No media uploaded yet.</p></ng-template>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="page=page-1;load()" [disabled]="page===1">‹ Prev</button>
+    <span>Page {{ page }} / {{ totalPages }}</span>
+    <button (click)="page=page+1;load()" [disabled]="page===totalPages">Next ›</button>
+  </div>
+</div>

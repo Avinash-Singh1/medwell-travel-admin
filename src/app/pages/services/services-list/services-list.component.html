@@ -1,0 +1,31 @@
+<div class="page-header">
+  <h2>Services <span class="badge badge-info" *ngIf="!loading">{{ total }}</span></h2>
+  <a routerLink="/admin/services/new" class="btn btn-primary">+ New Service</a>
+</div>
+<div class="page-card" style="margin-bottom:16px">
+  <div style="display:flex;gap:10px">
+    <input [(ngModel)]="search" placeholder="Search…" (keyup.enter)="page=1;load()" style="flex:1;padding:8px 12px;border:1px solid #d1d5db;border-radius:7px" />
+    <button class="btn btn-secondary" (click)="page=1;load()">Search</button>
+  </div>
+</div>
+<div class="page-card">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="alert alert-error" *ngIf="error">{{ error }}</div>
+  <table class="data-table" *ngIf="!loading && services.length">
+    <thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Status</th><th>Featured</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let s of services">
+        <td>{{ s.title }}</td>
+        <td>{{ s.category }}</td>
+        <td>{{ s.currency }} {{ s.price }}</td>
+        <td><span class="badge" [class.badge-success]="s.status==='published'" [class.badge-warning]="s.status==='draft'">{{ s.status }}</span></td>
+        <td><span class="badge" [class.badge-info]="s.isFeatured" [class.badge-secondary]="!s.isFeatured">{{ s.isFeatured ? 'Yes' : 'No' }}</span></td>
+        <td style="display:flex;gap:6px">
+          <a [routerLink]="['/admin/services', s._id, 'edit']" class="btn btn-sm btn-secondary">Edit</a>
+          <button class="btn btn-sm btn-danger" (click)="delete(s._id, s.title)">Del</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && !services.length" style="text-align:center;color:#6b7280;padding:40px 0">No services found.</p>
+</div>
