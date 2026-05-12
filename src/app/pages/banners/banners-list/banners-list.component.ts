@@ -5,10 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { BannersService } from '../../../core/services/banners.service';
 import { ImgUrlPipe } from '../../../core/pipes/img-url.pipe';
 import type { Banner } from '../../../core/models/cms.models';
-import { environment } from '../../../../environments/environment';
-
-const FRONTEND_BASE = environment.frontendUrl;
-
 @Component({ selector: 'app-banners-list', standalone: true, imports: [RouterLink, NgIf, NgFor, FormsModule, ImgUrlPipe], templateUrl: './banners-list.component.html' })
 export class BannersListComponent implements OnInit {
   banners: Banner[] = [];
@@ -18,11 +14,11 @@ export class BannersListComponent implements OnInit {
 
   /** Default slides used by home.component.ts as fallback — shown as preview when DB is empty */
   readonly defaultSlides = [
-    { title: 'Explore the Beauty of Himachal', subtitle: "Discover India's Wonders", price: '₹20,000 /- onwards', image: `${FRONTEND_BASE}/assets/img/hero/1.png`, ctaText: 'Explore Tours', ctaLink: '/destination', cta2Text: 'Book Rides', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
-    { title: 'Discover the Magic of Leh Ladakh', subtitle: 'Your Journey, Our Priority', price: '₹25,000 /- onwards', image: `${FRONTEND_BASE}/assets/img/hero/2.png`, ctaText: 'Explore Tours', ctaLink: '/destination', cta2Text: 'Book Rides', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
-    { title: 'Unveil the Charm of Meghalaya', subtitle: 'Comfort & Convenience on Every Trip', price: '₹18,000 /- onwards', image: `${FRONTEND_BASE}/assets/img/hero/3.png`, ctaText: 'Explore Tours', ctaLink: '/destination', cta2Text: 'Book Rides', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
-    { title: 'Exclusive Thailand Holiday Packages', subtitle: 'Tropical Adventures Await', price: '₹40,000 /- onwards', image: `${FRONTEND_BASE}/assets/img/hero/hero_2_3.jpg`, ctaText: 'View Thailand Tours', ctaLink: '/destination', cta2Text: 'Book Now', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
-    { title: 'Escape to Andaman & Nicobar Islands', subtitle: 'Island Bliss & Ocean Breezes', price: '₹35,000 /- onwards', image: `${FRONTEND_BASE}/assets/img/hero/4.1.jpeg`, ctaText: 'View Island Tours', ctaLink: '/destination', cta2Text: 'Book Your Trip', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
+    { title: 'Explore the Beauty of Himachal', subtitle: "Discover India's Wonders", price: '₹20,000 /- onwards', image: 'assets/img/hero/1.png', ctaText: 'Explore Tours', ctaLink: '/destination', cta2Text: 'Book Rides', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
+    { title: 'Discover the Magic of Leh Ladakh', subtitle: 'Your Journey, Our Priority', price: '₹25,000 /- onwards', image: 'assets/img/hero/2.png', ctaText: 'Explore Tours', ctaLink: '/destination', cta2Text: 'Book Rides', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
+    { title: 'Unveil the Charm of Meghalaya', subtitle: 'Comfort & Convenience on Every Trip', price: '₹18,000 /- onwards', image: 'assets/img/hero/3.png', ctaText: 'Explore Tours', ctaLink: '/destination', cta2Text: 'Book Rides', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
+    { title: 'Exclusive Thailand Holiday Packages', subtitle: 'Tropical Adventures Await', price: '₹40,000 /- onwards', image: 'assets/img/hero/hero_2_3.jpg', ctaText: 'View Thailand Tours', ctaLink: '/destination', cta2Text: 'Book Now', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
+    { title: 'Escape to Andaman & Nicobar Islands', subtitle: 'Island Bliss & Ocean Breezes', price: '₹35,000 /- onwards', image: 'assets/img/hero/4.1.jpeg', ctaText: 'View Island Tours', ctaLink: '/destination', cta2Text: 'Book Your Trip', cta2Link: 'https://rides.mytruetrip.com', cta2IsExternal: true },
   ];
 
   get showDefaultPreview() {

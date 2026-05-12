@@ -9,6 +9,15 @@ export class ImgUrlPipe implements PipeTransform {
   transform(value: string | null | undefined): string {
     if (!value) return `${FRONTEND_BASE}/assets/img/placeholder.jpg`;
 
+    // Localhost URL — re-resolve using the correct base
+    if (/^https?:\/\/localhost/i.test(value)) {
+      try {
+        const path = new URL(value).pathname;
+        if (path.startsWith('/uploads/')) return `${BACKEND_BASE}${path}`;
+        return `${FRONTEND_BASE}${path}`;
+      } catch { return value; }
+    }
+
     // Already absolute URL — return as-is
     if (/^https?:\/\//i.test(value)) return value;
 
